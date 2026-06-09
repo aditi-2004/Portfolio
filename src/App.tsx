@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Mail, 
@@ -7,16 +7,18 @@ import {
   Terminal, 
   Code2, 
   Cpu, 
-  Send,
-  CheckCircle,
-  Menu,
-  X,
-  Lock,
-  GitBranch,
-  Star,
-  BookOpen,
-  ArrowRight,
-  Briefcase
+  Send, 
+  CheckCircle, 
+  Menu, 
+  X, 
+  Lock, 
+  GitBranch, 
+  Star, 
+  BookOpen, 
+  ArrowRight, 
+  Briefcase,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 // Custom SVG Icons for brands
@@ -377,111 +379,7 @@ const EDUCATION = [
   }
 ];
 
-// IDE files definition
-interface CodeToken {
-  text: string;
-  type?: 'keyword' | 'annotation' | 'type' | 'string' | 'comment' | 'normal';
-}
 
-type TokenizedLine = CodeToken[];
-
-interface MockFile {
-  name: string;
-  lang: string;
-  tokens: TokenizedLine[];
-}
-
-const MOCK_FILES: Record<string, MockFile> = {
-  'BankingController.java': {
-    name: 'BankingController.java',
-    lang: 'java',
-    tokens: [
-      [{ text: 'package ', type: 'keyword' }, { text: 'com.aditi.banking.controller;' }],
-      [],
-      [{ text: '@RestController', type: 'annotation' }],
-      [{ text: '@RequestMapping', type: 'annotation' }, { text: '("' }, { text: '/api/v1/accounts', type: 'string' }, { text: '")' }],
-      [{ text: '@RequiredArgsConstructor', type: 'annotation' }],
-      [{ text: 'public class ', type: 'keyword' }, { text: 'AccountController', type: 'type' }, { text: ' {' }],
-      [],
-      [{ text: '    private final ', type: 'keyword' }, { text: 'AccountService ', type: 'type' }, { text: 'accountService;' }],
-      [],
-      [{ text: '    @PostMapping', type: 'annotation' }, { text: '("' }, { text: '/{accountId}/transfer', type: 'string' }, { text: '")' }],
-      [{ text: '    @PreAuthorize', type: 'annotation' }, { text: '("' }, { text: 'hasRole(\'CUSTOMER\')', type: 'string' }, { text: '")' }],
-      [{ text: '    public ', type: 'keyword' }, { text: 'ResponseEntity', type: 'type' }, { text: '<' }, { text: 'TransactionDto', type: 'type' }, { text: '> transferFunds(' }],
-      [{ text: '            @PathVariable ', type: 'annotation' }, { text: 'UUID ', type: 'type' }, { text: 'accountId,' }],
-      [{ text: '            @Valid @RequestBody ', type: 'annotation' }, { text: 'TransferRequest ', type: 'type' }, { text: 'request' }],
-      [{ text: '    ) {' }],
-      [{ text: '        log', type: 'keyword' }, { text: '.info(' }, { text: '"Processing transfer: account {} -> {}"', type: 'string' }, { text: ', accountId, request.getTarget());' }],
-      [{ text: '        TransactionDto ', type: 'type' }, { text: 'txn = accountService.initiateTransfer(accountId, request);' }],
-      [{ text: '        return ', type: 'keyword' }, { text: 'ResponseEntity', type: 'type' }, { text: '.ok(txn);' }],
-      [{ text: '    }' }],
-      [{ text: '}' }]
-    ]
-  },
-  'KafkaConsumer.java': {
-    name: 'KafkaConsumer.java',
-    lang: 'java',
-    tokens: [
-      [{ text: 'package ', type: 'keyword' }, { text: 'com.aditi.banking.messaging;' }],
-      [],
-      [{ text: '@Component', type: 'annotation' }],
-      [{ text: '@RequiredArgsConstructor', type: 'annotation' }],
-      [{ text: 'public class ', type: 'keyword' }, { text: 'TransactionConsumer', type: 'type' }, { text: ' {' }],
-      [],
-      [{ text: '    private final ', type: 'keyword' }, { text: 'LedgerService ', type: 'type' }, { text: 'ledgerService;' }],
-      [{ text: '    private final ', type: 'keyword' }, { text: 'IdempotencyRepository ', type: 'type' }, { text: 'idempotencyRepo;' }],
-      [],
-      [{ text: '    @KafkaListener', type: 'annotation' }, { text: '(topics = "' }, { text: 'transactions-sync', type: 'string' }, { text: '", groupId = "' }, { text: 'ledger-group', type: 'string' }, { text: '")' }],
-      [{ text: '    public void ', type: 'keyword' }, { text: 'handleTransaction(ConsumerRecord<String, String> record) {' }],
-      [{ text: '        String eventId = record.key();' }],
-      [{ text: '        if (idempotencyRepo.existsById(eventId)) {' }],
-      [{ text: '            log', type: 'keyword' }, { text: '.warn(' }, { text: '"Duplicate transaction event: {}. Skipping."', type: 'string' }, { text: ', eventId);' }],
-      [{ text: '            return;', type: 'keyword' }, { text: ' // Idempotent check', type: 'comment' }],
-      [{ text: '        }' }],
-      [],
-      [{ text: '        TransactionEvent event = parseEvent(record.value());' }],
-      [{ text: '        ledgerService.applyBalanceTransaction(event);' }],
-      [{ text: '        idempotencyRepo.save(new IdempotentEvent(eventId));' }],
-      [{ text: '    }' }],
-      [{ text: '}' }]
-    ]
-  },
-  'App.tsx': {
-    name: 'App.tsx',
-    lang: 'typescript',
-    tokens: [
-      [{ text: 'import ', type: 'keyword' }, { text: 'React, { useState } ' }, { type: 'keyword', text: 'from' }, { text: ' ' }, { text: '"react"', type: 'string' }, { text: ';' }],
-      [{ text: 'import ', type: 'keyword' }, { text: '{ motion } ' }, { type: 'keyword', text: 'from' }, { text: ' ' }, { text: '"framer-motion"', type: 'string' }, { text: ';' }],
-      [],
-      [{ text: 'export default function ', type: 'keyword' }, { text: 'Portfolio() {' }],
-      [{ text: '  const [view, setView] = useState(' }, { text: '"grid"', type: 'string' }, { text: ');' }],
-      [],
-      [{ text: '  return (' }],
-      [{ text: '    <main className="' }, { text: 'min-h-screen bg-[#030208]', type: 'string' }, { text: '">' }],
-      [{ text: '      <SkillsSection view={view} />' }],
-      [{ text: '    </main>' }],
-      [{ text: '  );' }],
-      [{ text: '}' }]
-    ]
-  },
-  'index.css': {
-    name: 'index.css',
-    lang: 'css',
-    tokens: [
-      [{ text: '@import ', type: 'keyword' }, { text: '"tailwindcss"', type: 'string' }, { text: ';' }],
-      [],
-      [{ text: '@theme ', type: 'keyword' }, { text: '{' }],
-      [{ text: '  --color-brand-dark: #030208;' }],
-      [{ text: '  --color-brand-cyan: #00F7FF;' }],
-      [{ text: '  --color-brand-violet: #8B5CF6;' }],
-      [{ text: '}' }],
-      [],
-      [{ text: '.glow-card:hover ', type: 'keyword' }, { text: '{' }],
-      [{ text: '  box-shadow: 0 0 30px rgba(0, 247, 255, 0.2);' }],
-      [{ text: '}' }]
-    ]
-  }
-};
 
 // Particle background component
 const ParticleBackground = () => {
@@ -523,6 +421,9 @@ const ParticleBackground = () => {
 };
 
 export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(
+    () => (localStorage.getItem('theme') as 'dark' | 'light') || 'dark'
+  );
   const [activeTab, setActiveTab] = useState<string>('All');
   const [projectFilter, setProjectFilter] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<typeof PROJECTS[0] | null>(null);
@@ -530,8 +431,23 @@ export default function App() {
   const [formSubmitted, setFormSubmitted] = useState<boolean>(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   
-  // VS Code active file state
-  const [activeFile, setActiveFile] = useState<string>('BankingController.java');
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+      localStorage.setItem('theme', 'light');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
+  
+
 
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -558,40 +474,10 @@ export default function App() {
     ? SKILLS_LIST
     : SKILLS_LIST.filter(s => s.category === activeTab);
 
-  // Highlight Java tokens correctly
-  const renderTokens = (tokens: TokenizedLine[]) => {
-    return (
-      <code className="text-[11px] sm:text-xs font-mono leading-relaxed block text-gray-300 select-text">
-        {tokens.map((line, idx) => (
-          <div key={idx} className="flex hover:bg-white/[0.02] px-4 py-0.5 rounded transition-colors">
-            <span className="w-6 text-[10px] text-gray-600 select-none text-right pr-2.5 font-mono">{idx + 1}</span>
-            <span>
-              {line.length === 0 ? (
-                <span>&nbsp;</span>
-              ) : (
-                line.map((token, tIdx) => {
-                  let colorClass = 'text-gray-300';
-                  if (token.type === 'keyword') colorClass = 'text-pink-400 font-semibold';
-                  if (token.type === 'annotation') colorClass = 'text-amber-300 font-semibold';
-                  if (token.type === 'string') colorClass = 'text-emerald-400';
-                  if (token.type === 'type') colorClass = 'text-cyan-400';
-                  if (token.type === 'comment') colorClass = 'text-gray-500 italic';
-                  return (
-                    <span key={tIdx} className={colorClass}>
-                      {token.text}
-                    </span>
-                  );
-                })
-              )}
-            </span>
-          </div>
-        ))}
-      </code>
-    );
-  };
+
 
   return (
-    <div className="min-h-screen bg-grid-pattern relative text-gray-100 selection:bg-cyan-400 selection:text-black">
+    <div className="min-h-screen bg-grid-pattern relative selection:bg-cyan-400 selection:text-black">
       
       {/* Dynamic Floating Backdrop Particles */}
       <ParticleBackground />
@@ -623,25 +509,42 @@ export default function App() {
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`}
-                className="text-sm font-medium text-gray-400 hover:text-cyan-400 transition-colors relative group py-2"
+                className="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors relative group py-2"
               >
                 {item}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 transition-all group-hover:w-full"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 transition-all group-hover:w-full font-mono"></span>
               </a>
             ))}
+            
+            {/* Theme Switcher Button */}
+            <button
+              onClick={toggleTheme}
+              className="p-2.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/5 dark:border-white/10 hover:border-cyan-400/40 dark:hover:border-cyan-400/40 text-gray-500 dark:text-gray-400 hover:text-cyan-400 dark:hover:text-cyan-400 transition-all cursor-pointer"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+
             <a 
               href="mailto:aditi2914.goel@gmail.com"
-              className="bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-400 border border-cyan-400/30 px-4 py-2 rounded-lg text-sm font-semibold transition-all hover:shadow-[0_0_15px_rgba(6,182,212,0.15)] flex items-center gap-1.5"
+              className="bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20 dark:border-cyan-400/30 px-4 py-2 rounded-lg text-sm font-semibold transition-all hover:shadow-[0_0_15px_rgba(6,182,212,0.15)] flex items-center gap-1.5"
             >
               Get In Touch <ArrowRight size={14} />
             </a>
           </div>
 
-          {/* Mobile Menu Icon */}
-          <div className="md:hidden">
+          {/* Mobile Theme Toggle & Menu Icon */}
+          <div className="flex items-center gap-3 md:hidden">
+            <button
+              onClick={toggleTheme}
+              className="p-2.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/5 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:text-cyan-400 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-gray-400 hover:text-cyan-400 transition-colors p-1"
+              className="text-gray-500 dark:text-gray-450 hover:text-cyan-400 transition-colors p-1 cursor-pointer"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -656,14 +559,14 @@ export default function App() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed top-20 left-0 right-0 z-40 bg-[#030208]/95 backdrop-blur-md border-b border-white/5 p-6 flex flex-col gap-4 md:hidden shadow-2xl"
+            className="fixed top-20 left-0 right-0 z-40 bg-white/95 dark:bg-[#030208]/95 backdrop-blur-md border-b border-black/5 dark:border-white/5 p-6 flex flex-col gap-4 md:hidden shadow-2xl"
           >
             {['About', 'Skills', 'Experience', 'Projects', 'GitHub', 'Contact'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg font-medium text-gray-300 hover:text-cyan-400 py-2.5 border-b border-white/5"
+                className="text-lg font-medium text-gray-650 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 py-2.5 border-b border-black/5 dark:border-white/5"
               >
                 {item}
               </a>
@@ -688,7 +591,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/40 text-cyan-400 border border-cyan-800/40 text-xs font-semibold shadow-inner"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 dark:border-cyan-800/40 text-xs font-semibold shadow-inner"
             >
               <Terminal size={14} className="animate-pulse" /> Available for SDE Roles &amp; Internships
             </motion.div>
@@ -697,7 +600,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-4xl sm:text-6xl font-heading font-extrabold tracking-tight text-white leading-tight"
+              className="text-4xl sm:text-6xl font-heading font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight"
             >
               Hi, I'm <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Aditi Goel</span>
             </motion.h1>
@@ -706,16 +609,16 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-lg sm:text-2xl font-medium text-cyan-300/90 font-heading flex items-center gap-2"
+              className="text-lg sm:text-2xl font-medium text-cyan-600 dark:text-cyan-300/90 font-heading flex items-center gap-2"
             >
-              <Cpu size={20} className="text-cyan-400" /> Backend-Focused Software Engineer
+              <Cpu size={20} className="text-cyan-500 dark:text-cyan-400" /> Backend-Focused Software Engineer
             </motion.h2>
 
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-gray-400 leading-relaxed max-w-xl text-base sm:text-lg"
+              className="text-gray-650 dark:text-gray-400 leading-relaxed max-w-xl text-base sm:text-lg"
             >
               I design resilient backend services, distributed systems, and type-safe frontends. Experienced in enterprise Spring Boot frameworks, Kafka queues, Dockerized setups, GCP deployments, and responsive React modules.
             </motion.p>
@@ -762,87 +665,90 @@ export default function App() {
             </motion.div>
           </div>
 
-          {/* Hero Right Graphic: VS Code IDE Editor Mock */}
-          <div className="md:col-span-6 flex justify-center w-full z-10">
+          {/* Hero Right Graphic: Premium Profile Card with Floating Tech Badges */}
+          <div className="md:col-span-6 flex justify-center w-full z-10 relative">
+            
+            {/* Background ambient glow behind profile */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-gradient-to-tr from-cyan-500/10 to-violet-500/10 filter blur-3xl z-0" />
+            
             <motion.div 
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="w-full rounded-2xl glass overflow-hidden shadow-2xl border-white/10 flex flex-col"
+              className="relative z-10 w-full max-w-[360px] aspect-square rounded-3xl overflow-hidden glass border-white/10 shadow-2xl flex items-center justify-center p-4 group"
             >
-              {/* IDE Top Title Bar */}
-              <div className="h-10 bg-[#090714] border-b border-white/5 px-4 flex justify-between items-center select-none">
-                <div className="flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-                  <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-                  <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
-                </div>
-                <div className="text-[11px] text-gray-500 font-mono flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse inline-block" />
-                  workspace - aditi-goel
-                </div>
-                <div className="w-10" />
-              </div>
-
-              {/* IDE Main Area: Sidebar + Editor */}
-              <div className="flex min-h-[320px] bg-[#07050e]">
+              {/* Glowing border effect on hover */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/0 to-violet-500/0 group-hover:from-cyan-500/10 group-hover:to-violet-500/10 transition-all duration-500" />
+              
+              {/* Inner container */}
+              <div className="w-full h-full rounded-2xl overflow-hidden relative border border-white/5 flex items-center justify-center bg-black/40">
+                <img 
+                  src="./src/assets/hero.png" 
+                  alt="Aditi Goel" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e) => {
+                    // Fallback to a stunning developer avatar if image not found or failed to load
+                    e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600";
+                  }}
+                />
                 
-                {/* Explorer Sidebar */}
-                <div className="w-1/3 border-r border-white/5 bg-[#05040a] p-3 text-[10px] sm:text-xs font-mono text-gray-400 space-y-3 select-none">
-                  <span className="font-bold text-[9px] text-gray-500 uppercase block tracking-wider">WORKSPACE EXPLORER</span>
-                  <div className="space-y-2">
-                    <div className="text-gray-200 font-semibold flex items-center gap-1">
-                      <span>📁</span> src/main/java
-                    </div>
-                    <div className="pl-3 space-y-1.5">
-                      {['BankingController.java', 'KafkaConsumer.java'].map((file) => (
-                        <button
-                          key={file}
-                          onClick={() => setActiveFile(file)}
-                          className={`w-full text-left truncate flex items-center gap-1 py-0.5 hover:text-white transition-colors cursor-pointer ${
-                            activeFile === file ? 'text-cyan-400 font-bold' : ''
-                          }`}
-                        >
-                          <span>☕</span> {file}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="text-gray-200 font-semibold flex items-center gap-1 pt-1">
-                      <span>📁</span> src/frontend
-                    </div>
-                    <div className="pl-3 space-y-1.5">
-                      {['App.tsx', 'index.css'].map((file) => (
-                        <button
-                          key={file}
-                          onClick={() => setActiveFile(file)}
-                          className={`w-full text-left truncate flex items-center gap-1 py-0.5 hover:text-white transition-colors cursor-pointer ${
-                            activeFile === file ? 'text-cyan-400 font-bold' : ''
-                          }`}
-                        >
-                          <span>⚛</span> {file}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                {/* Floating Info Overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-left">
+                  <span className="text-[10px] font-bold tracking-widest text-cyan-400 uppercase font-mono">
+                    Software Engineer
+                  </span>
+                  <h3 className="text-xl font-bold text-slate-100 mt-1">
+                    Aditi Goel
+                  </h3>
+                  <p className="text-xs text-slate-300 mt-1 flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
+                    Intern @ Digimantra Labs
+                  </p>
                 </div>
-
-                {/* Editor Panel */}
-                <div className="w-2/3 bg-[#0b0914] p-4 overflow-x-auto min-h-[320px] flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] text-gray-500 font-mono mb-2 border-b border-white/[0.03] pb-1 flex items-center justify-between select-none">
-                      <span>{activeFile}</span>
-                      <span className="uppercase text-[9px] px-1 bg-white/5 rounded text-gray-400 font-bold">{MOCK_FILES[activeFile].lang}</span>
-                    </div>
-                    {renderTokens(MOCK_FILES[activeFile].tokens)}
-                  </div>
-                  <div className="text-[9px] text-gray-650 font-mono text-right mt-4 select-none">
-                    Ln {MOCK_FILES[activeFile].tokens.length}, Col 1
-                  </div>
-                </div>
-
               </div>
             </motion.div>
+
+            {/* Floating Tech Badges around the Profile Card */}
+            {/* Java Badge */}
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-4 -left-4 z-20 bg-white/90 dark:bg-[#121214]/95 backdrop-blur border border-orange-500/30 px-3 py-2 rounded-2xl flex items-center gap-2 shadow-xl cursor-default"
+            >
+              <span className="text-orange-500 text-lg">☕</span>
+              <span className="text-xs font-semibold text-slate-800 dark:text-gray-200 font-mono">Java</span>
+            </motion.div>
+
+            {/* Spring Boot Badge */}
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              className="absolute top-1/2 -right-6 z-20 bg-white/90 dark:bg-[#121214]/90 backdrop-blur border border-emerald-500/30 px-3 py-2 rounded-2xl flex items-center gap-2 shadow-xl cursor-default"
+            >
+              <span className="text-emerald-500 text-lg">🍃</span>
+              <span className="text-xs font-semibold text-slate-800 dark:text-gray-200 font-mono">Spring Boot</span>
+            </motion.div>
+
+            {/* Tailwind Badge */}
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute -bottom-4 left-10 z-20 bg-white/90 dark:bg-[#121214]/90 backdrop-blur border border-cyan-500/30 px-3 py-2 rounded-2xl flex items-center gap-2 shadow-xl cursor-default"
+            >
+              <span className="text-cyan-400 text-lg">🌊</span>
+              <span className="text-xs font-semibold text-slate-800 dark:text-gray-200 font-mono">Tailwind CSS</span>
+            </motion.div>
+
+            {/* React Badge */}
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+              className="absolute top-1/4 -left-8 z-20 bg-white/90 dark:bg-[#121214]/90 backdrop-blur border border-cyan-500/30 px-3 py-2 rounded-2xl flex items-center gap-2 shadow-xl cursor-default"
+            >
+              <span className="text-cyan-400 text-lg animate-[spin_8s_linear_infinite]">⚛</span>
+              <span className="text-xs font-semibold text-slate-800 dark:text-gray-200 font-mono">React</span>
+            </motion.div>
+
           </div>
 
         </div>
@@ -855,7 +761,7 @@ export default function App() {
           <div className="text-[11px] font-mono tracking-[0.2em] text-gray-500 uppercase">
             // Tools of the trade
           </div>
-          <h2 className="text-4xl sm:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-4xl sm:text-5xl font-heading font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
             Technologies I <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">worked with</span>
           </h2>
           <p className="text-gray-400 max-w-xl text-sm sm:text-base">
@@ -898,15 +804,15 @@ export default function App() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ delay: index * 0.015, duration: 0.25 }}
                     whileHover={{ y: -4, scale: 1.02 }}
-                    className="bg-[#121214] border border-white/[0.04] hover:bg-[#161619] hover:border-white/[0.1] py-8 px-4 rounded-2xl flex flex-col items-center justify-center text-center group transition-all duration-300 min-h-[140px]"
+                    className="bg-white/40 dark:bg-[#121214] border border-black/[0.04] dark:border-white/[0.04] hover:bg-white/80 dark:hover:bg-[#161619] hover:border-black/10 dark:hover:border-white/[0.1] py-8 px-4 rounded-2xl flex flex-col items-center justify-center text-center group transition-all duration-300 min-h-[140px]"
                   >
                     {/* Centered Icon */}
-                    <div className="h-12 w-12 flex items-center justify-center mb-3 text-cyan-400 group-hover:scale-110 transition-transform duration-300">
+                    <div className="h-12 w-12 flex items-center justify-center mb-3 text-cyan-500 dark:text-cyan-400 group-hover:scale-110 transition-transform duration-300">
                       <IconComponent />
                     </div>
 
                     {/* Skill Name */}
-                    <h4 className="font-semibold text-gray-300 text-sm tracking-wide group-hover:text-white transition-colors duration-300">
+                    <h4 className="font-semibold text-slate-800 dark:text-gray-300 text-sm tracking-wide group-hover:text-cyan-500 dark:group-hover:text-white transition-colors duration-300">
                       {skill.name}
                     </h4>
                   </motion.div>
@@ -924,10 +830,10 @@ export default function App() {
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-950/20 text-violet-400 border border-violet-800/40 text-xs font-semibold">
             <Briefcase size={12} /> Tenure
           </div>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white">
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-gray-900 dark:text-white">
             Professional Experience &amp; Education
           </h2>
-          <p className="text-gray-400 max-w-lg text-sm sm:text-base">
+          <p className="text-gray-650 dark:text-gray-400 max-w-lg text-sm sm:text-base">
             Tenure record in enterprise project lifecycles, service configuration models, and academics.
           </p>
         </div>
@@ -936,41 +842,41 @@ export default function App() {
           
           {/* Work Experience Timeline */}
           <div className="lg:col-span-7 space-y-8">
-            <h3 className="text-lg font-bold font-heading text-white flex items-center gap-2 mb-6">
-              <Briefcase size={18} className="text-cyan-400" /> Work History
+            <h3 className="text-lg font-bold font-heading text-gray-900 dark:text-white flex items-center gap-2 mb-6">
+              <Briefcase size={18} className="text-cyan-600 dark:text-cyan-400" /> Work History
             </h3>
             
             <div className="pl-6 border-l border-cyan-500/20 space-y-8 relative">
               {EXPERIENCE.map((exp, idx) => (
                 <div key={idx} className="relative group">
                   {/* Glowing Timeline Marker */}
-                  <span className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#030208] border-2 border-cyan-400 group-hover:border-violet-400 transition-colors shadow-[0_0_10px_rgba(0,247,255,0.4)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 group-hover:bg-violet-400 transition-colors" />
+                  <span className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white dark:bg-[#030208] border-2 border-cyan-500 dark:border-cyan-400 group-hover:border-violet-500 dark:group-hover:border-violet-400 transition-colors shadow-[0_0_10px_rgba(0,247,255,0.2)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400 group-hover:bg-violet-500 dark:group-hover:bg-violet-400 transition-colors" />
                   </span>
 
-                  <div className="glass p-6 rounded-2xl space-y-4 hover:border-white/10 transition-colors">
+                  <div className="glass p-6 rounded-2xl space-y-4 hover:border-black/10 dark:hover:border-white/10 transition-colors">
                     <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                       <div>
-                        <h4 className="text-lg font-bold font-heading text-white">{exp.role}</h4>
-                        <p className="text-cyan-400 font-semibold text-sm">{exp.company}</p>
+                        <h4 className="text-lg font-bold font-heading text-gray-900 dark:text-white">{exp.role}</h4>
+                        <p className="text-cyan-600 dark:text-cyan-400 font-semibold text-sm">{exp.company}</p>
                       </div>
-                      <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-violet-950/40 border border-violet-850/40 text-violet-300 self-start sm:self-auto">
+                      <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-violet-500/10 dark:bg-violet-950/40 border border-violet-500/20 dark:border-violet-850/40 text-violet-600 dark:text-violet-300 self-start sm:self-auto">
                         {exp.period}
                       </span>
                     </div>
 
-                    <p className="text-gray-550 text-xs">{exp.location}</p>
+                    <p className="text-slate-500 dark:text-gray-400 text-xs">{exp.location}</p>
 
-                    <ul className="space-y-2.5 text-gray-350 text-xs sm:text-sm list-disc pl-4 leading-relaxed">
+                    <ul className="space-y-2.5 text-slate-700 dark:text-gray-350 text-xs sm:text-sm list-disc pl-4 leading-relaxed">
                       {exp.bullets.map((bullet, bIdx) => (
                         <li key={bIdx}>{bullet}</li>
                       ))}
                     </ul>
 
                     {/* Skill Badges Used */}
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/[0.03]">
+                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-black/5 dark:border-white/[0.03]">
                       {exp.tags.map((tag) => (
-                        <span key={tag} className="text-[10px] font-medium bg-white/5 text-gray-300 px-2 py-0.5 rounded border border-white/5 font-mono">
+                        <span key={tag} className="text-[10px] font-medium bg-black/5 dark:bg-white/5 text-slate-700 dark:text-gray-300 px-2 py-0.5 rounded border border-black/5 dark:border-white/5 font-mono">
                           {tag}
                         </span>
                       ))}
@@ -983,28 +889,28 @@ export default function App() {
 
           {/* Education Timeline */}
           <div className="lg:col-span-5 space-y-8">
-            <h3 className="text-lg font-bold font-heading text-white flex items-center gap-2 mb-6">
-              <BookOpen size={18} className="text-violet-400" /> Education
+            <h3 className="text-lg font-bold font-heading text-gray-900 dark:text-white flex items-center gap-2 mb-6">
+              <BookOpen size={18} className="text-violet-500 dark:text-violet-400" /> Education
             </h3>
 
             <div className="pl-6 border-l border-violet-500/20 space-y-8 relative">
               {EDUCATION.map((edu, idx) => (
                 <div key={idx} className="relative group">
                   {/* Glowing Timeline Marker */}
-                  <span className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#030208] border-2 border-violet-450 group-hover:border-cyan-450 transition-colors shadow-[0_0_10px_rgba(139,92,246,0.4)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-violet-450 group-hover:bg-cyan-450 transition-colors" />
+                  <span className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white dark:bg-[#030208] border-2 border-violet-500 dark:border-violet-450 group-hover:border-cyan-500 dark:group-hover:border-cyan-450 transition-colors shadow-[0_0_10px_rgba(139,92,246,0.2)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet-500 dark:bg-violet-450 group-hover:bg-cyan-500 dark:group-hover:bg-cyan-450 transition-colors" />
                   </span>
 
-                  <div className="glass p-6 rounded-2xl space-y-4 hover:border-white/10 transition-colors">
+                  <div className="glass p-6 rounded-2xl space-y-4 hover:border-black/10 dark:hover:border-white/10 transition-colors">
                     <div>
-                      <span className="text-[10px] font-bold text-violet-400 bg-violet-950/20 px-2 py-0.5 rounded border border-violet-900/30 uppercase tracking-widest font-mono">
+                      <span className="text-[10px] font-bold text-violet-600 dark:text-violet-400 bg-violet-500/10 dark:bg-violet-950/20 px-2 py-0.5 rounded border border-violet-550/20 dark:border-violet-900/30 uppercase tracking-widest font-mono">
                         {edu.period}
                       </span>
-                      <h4 className="text-base font-bold font-heading text-white mt-2">{edu.degree}</h4>
-                      <p className="text-gray-400 font-semibold text-sm">{edu.school}</p>
+                      <h4 className="text-base font-bold font-heading text-gray-900 dark:text-white mt-2">{edu.degree}</h4>
+                      <p className="text-slate-600 dark:text-gray-400 font-semibold text-sm">{edu.school}</p>
                     </div>
-                    <p className="text-gray-550 text-xs">{edu.location}</p>
-                    <p className="text-gray-450 text-xs sm:text-sm leading-relaxed">
+                    <p className="text-slate-500 dark:text-gray-400 text-xs">{edu.location}</p>
+                    <p className="text-slate-700 dark:text-gray-450 text-xs sm:text-sm leading-relaxed font-normal">
                       {edu.details}
                     </p>
                   </div>
@@ -1020,27 +926,27 @@ export default function App() {
       <section id="projects" className="py-24 px-6 max-w-7xl mx-auto border-t border-white/5 relative">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-16">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/20 text-cyan-400 border border-cyan-800/40 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 dark:bg-cyan-950/20 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 dark:border-cyan-800/40 text-xs font-semibold">
               <Code2 size={12} /> Portfolios
             </div>
-            <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white">
+            <h2 className="text-3xl sm:text-4xl font-heading font-bold text-gray-900 dark:text-white">
               Featured Projects
             </h2>
-            <p className="text-gray-400 max-w-lg text-sm sm:text-base">
+            <p className="text-slate-650 dark:text-gray-400 max-w-lg text-sm sm:text-base">
               A collection of public GitHub repository assets alongside selected enterprise workflows.
             </p>
           </div>
 
           {/* Filtering controls */}
-          <div className="flex flex-wrap gap-2 bg-[#090815] p-1.5 rounded-xl border border-white/5">
+          <div className="flex flex-wrap gap-2 bg-slate-100 dark:bg-[#090815] p-1.5 rounded-xl border border-black/5 dark:border-white/5">
             {['All', 'Backend', 'Fullstack', 'Frontend', 'AI/ML'].map((filter) => (
               <button
                 key={filter}
                 onClick={() => setProjectFilter(filter)}
                 className={`px-4.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   projectFilter === filter 
-                    ? 'bg-cyan-400 text-black shadow-[0_4px_15px_rgba(0,247,255,0.15)] font-extrabold' 
-                    : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                    ? 'bg-cyan-500 dark:bg-cyan-400 text-white dark:text-black shadow-[0_4px_15px_rgba(0,247,255,0.15)] font-extrabold' 
+                    : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5'
                 }`}
               >
                 {filter}
@@ -1061,16 +967,16 @@ export default function App() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
                 whileHover={{ y: -8, scale: 1.02 }}
-                className="glow-card glass p-6 rounded-2xl flex flex-col justify-between hover:border-white/10 transition-all group cursor-default"
+                className="glow-card glass p-6 rounded-2xl flex flex-col justify-between hover:border-black/10 dark:hover:border-white/10 transition-all group cursor-default"
               >
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400/90 px-2.5 py-1 rounded bg-cyan-950/40 border border-cyan-800/40">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 dark:border-cyan-800/40 px-2.5 py-1 rounded">
                       {project.category}
                     </span>
                     <div className="flex items-center gap-3">
                       {project.isEnterprise ? (
-                        <div className="flex items-center gap-1 text-[10px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                        <div className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                           <Lock size={10} /> Enterprise
                         </div>
                       ) : (
@@ -1078,7 +984,7 @@ export default function App() {
                           href={project.github} 
                           target="_blank" 
                           rel="noreferrer" 
-                          className="text-gray-400 hover:text-white transition-colors"
+                          className="text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                           title="View Repository"
                         >
                           <GithubIcon size={16} />
@@ -1087,20 +993,20 @@ export default function App() {
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold font-heading text-white group-hover:text-cyan-400 transition-colors">
+                  <h3 className="text-lg font-bold font-heading text-gray-900 dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
                     {project.title}
                   </h3>
 
-                  <p className="text-gray-400 text-sm leading-relaxed line-clamp-3">
+                  <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="space-y-4 pt-6 mt-4 border-t border-white/[0.03]">
+                <div className="space-y-4 pt-6 mt-4 border-t border-black/5 dark:border-white/[0.03]">
                   {/* Tag List */}
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="text-[10px] bg-white/5 text-gray-300 px-2.5 py-1 rounded border border-white/[0.02]">
+                      <span key={tag} className="text-[10px] bg-black/5 dark:bg-white/5 text-slate-700 dark:text-gray-300 px-2.5 py-1 rounded border border-black/5 dark:border-white/[0.02]">
                         {tag}
                       </span>
                     ))}
@@ -1113,7 +1019,7 @@ export default function App() {
 
                   <button 
                     onClick={() => setSelectedProject(project)}
-                    className="w-full text-center py-2.5 rounded-xl border border-white/10 hover:border-cyan-500/40 text-xs font-semibold text-gray-300 hover:text-cyan-400 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full text-center py-2.5 rounded-xl border border-black/10 dark:border-white/10 hover:border-cyan-500/40 text-xs font-semibold text-slate-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     View Details <ExternalLink size={12} />
                   </button>
