@@ -14,7 +14,6 @@ import {
   Lock,
   GitBranch,
   Star,
-  Sparkles,
   BookOpen,
   ArrowRight,
   Briefcase
@@ -158,6 +157,28 @@ const TechIcons = {
       <rect x="12" y="20" width="8" height="8" rx="2" stroke="currentColor" strokeWidth="2" />
       <path d="M8 12V16H12M24 12V16H20M16 20V16" stroke="currentColor" strokeWidth="1.5" />
     </svg>
+  ),
+  nextjs: () => (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" className="text-white">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M16 16.5L9.5 9V15H8.5V8H9.5l6.5 7.5V8H17v8.5h-1z" fill="currentColor" />
+    </svg>
+  ),
+  postgresql: () => (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" className="text-[#336791]">
+      <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17.15 15.54C16.66 16.71 15.42 17.5 14 17.5C12.58 17.5 11.34 16.71 10.85 15.54L10.5 14.5H13.5L13.15 15.54C12.98 15.93 12.57 16.2 12 16.2C11.43 16.2 11.02 15.93 10.85 15.54L10.5 14.5H9.5L9.15 15.54C8.98 15.93 8.57 16.2 8 16.2C7.23 16.2 6.64 15.52 6.51 14.65C7.45 13.9 8 12.87 8 11.72C8 9.94 6.78 8.5 5.27 8.5H5.2C6.08 6.03 8.81 4.5 12 4.5C15.19 4.5 17.92 6.03 18.8 8.5H18.73C17.22 8.5 16 9.94 16 11.72C16 12.87 16.55 13.9 17.49 14.65C17.36 15.52 16.77 16.2 16 16.2C15.43 16.2 15.02 15.93 14.85 15.54L14.5 14.5H15.5L15.15 15.54ZM13.8 11.72C13.8 12.44 13.31 13.03 12.7 13.03C12.09 13.03 11.6 12.44 11.6 11.72C11.6 11 12.09 10.41 12.7 10.41C13.31 10.41 13.8 11 13.8 11.72Z" fill="currentColor" />
+    </svg>
+  ),
+  prisma: () => (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" className="text-cyan-200">
+      <path d="M12 2L2 22H22L12 2ZM12 6.5L18.5 19.5H5.5L12 6.5Z" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  ),
+  javascript: () => (
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" className="text-[#F7DF1E]">
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M18 17h-2.5v-1.5H17V11h1v6.5v-.5z" fill="currentColor" />
+    </svg>
   )
 };
 
@@ -174,13 +195,14 @@ interface SkillCard {
 const SKILLS_LIST: SkillCard[] = [
   // Languages
   { name: 'Java', category: 'Backend', desc: 'Core OOP platform lang', icon: 'java', color: '#F97316', level: 90 },
-  { name: 'JavaScript', category: 'Frontend', desc: 'ES6+ scripting engine', icon: 'python', color: '#FACC15', level: 85 },
+  { name: 'JavaScript', category: 'Frontend', desc: 'ES6+ scripting engine', icon: 'javascript', color: '#FACC15', level: 85 },
   { name: 'TypeScript', category: 'Frontend', desc: 'Safe structural coding', icon: 'typescript', color: '#3B82F6', level: 80 },
   { name: 'SQL', category: 'Database', desc: 'Relational query engine', icon: 'sql', color: '#60A5FA', level: 85 },
   { name: 'HTML5/CSS3', category: 'Frontend', desc: 'Markup & custom styling', icon: 'express', color: '#EF4444', level: 90 },
   
   // Frontend
   { name: 'React.js', category: 'Frontend', desc: 'Component architecture UI', icon: 'react', color: '#00F7FF', level: 90 },
+  { name: 'Next.js', category: 'Frontend', desc: 'Server-side rendering framework', icon: 'nextjs', color: '#FFFFFF', level: 85 },
   { name: 'React Hooks', category: 'Frontend', desc: 'Custom state handlers', icon: 'react', color: '#06B6D4', level: 85 },
   { name: 'TanStack Route/Query', category: 'Frontend', desc: 'Nested routing & query states', icon: 'cicd', color: '#FF007F', level: 85 },
   { name: 'Tailwind CSS', category: 'Frontend', desc: 'Responsive layouts & themes', icon: 'tailwind', color: '#22D3EE', level: 90 },
@@ -194,7 +216,8 @@ const SKILLS_LIST: SkillCard[] = [
   { name: 'Idempotent APIs', category: 'Backend', desc: 'Audit logging & lock protection', icon: 'jwt', color: '#F59E0B', level: 85 },
   
   // Databases
-  { name: 'PostgreSQL', category: 'Database', desc: 'Relational normal form DB', icon: 'sql', color: '#3B82F6', level: 85 },
+  { name: 'PostgreSQL', category: 'Database', desc: 'Relational normal form DB', icon: 'postgresql', color: '#3B82F6', level: 85 },
+  { name: 'Prisma', category: 'Database', desc: 'Type-safe database ORM helper', icon: 'prisma', color: '#1A202C', level: 80 },
   { name: 'MySQL', category: 'Database', desc: 'Structured transactional data', icon: 'sql', color: '#60A5FA', level: 80 },
   { name: 'MongoDB', category: 'Database', desc: 'NoSQL collection document DB', icon: 'mongodb', color: '#4ADE80', level: 80 },
   { name: 'ACID & Ledger Design', category: 'Database', desc: 'Atomic ledger compliance', icon: 'sql', color: '#EC4899', level: 85 },
@@ -510,8 +533,6 @@ export default function App() {
   // VS Code active file state
   const [activeFile, setActiveFile] = useState<string>('BankingController.java');
 
-  // Skills section layout view toggle
-  const [skillsView, setSkillsView] = useState<'Grid' | 'Mesh' | 'List'>('Grid');
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -830,216 +851,69 @@ export default function App() {
       {/* Skills & Charts Section */}
       <section id="skills" className="py-24 px-6 max-w-7xl mx-auto border-t border-white/5 relative overflow-hidden">
         
-        {/* Background Synthwave Perspective Grid for Mesh View */}
-        <AnimatePresence>
-          {skillsView === 'Mesh' && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 z-0 pointer-events-none perspective-grid"
-            >
-              <div className="grid-floor absolute inset-0"></div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 relative z-10">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/20 text-cyan-400 border border-cyan-800/40 text-xs font-semibold">
-              <Sparkles size={12} /> Tech Stack
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-heading font-extrabold text-white tracking-tight leading-none">
-              What I work <span className="italic font-normal text-cyan-400">with.</span>
-            </h2>
-            <p className="text-gray-400 max-w-lg text-sm sm:text-base">
-              Filters categorize skills, while view buttons toggle visual modes.
-            </p>
+        <div className="flex flex-col items-center text-center space-y-4 mb-12 relative z-10">
+          <div className="text-[11px] font-mono tracking-[0.2em] text-gray-500 uppercase">
+            // Tools of the trade
           </div>
+          <h2 className="text-4xl sm:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
+            Technologies I <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">worked with</span>
+          </h2>
+          <p className="text-gray-400 max-w-xl text-sm sm:text-base">
+            Battle-tested through real projects and production deployments.
+          </p>
 
-          {/* Controls Bar */}
-          <div className="flex flex-wrap items-center gap-4 bg-[#090815] p-2 rounded-2xl border border-white/5">
-            {/* Categories filters */}
-            <div className="flex flex-wrap gap-1">
-              {['All', 'Frontend', 'Backend', 'Database', 'Cloud & DevOps', 'AI / ML', 'Architecture'].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveTab(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    activeTab === cat 
-                      ? 'bg-cyan-400 text-black font-extrabold shadow-[0_4px_12px_rgba(0,247,255,0.15)]' 
-                      : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Vertical Separator */}
-            <div className="w-[1px] h-6 bg-white/10 hidden sm:block"></div>
-
-            {/* Layout Toggles */}
-            <div className="flex gap-1 bg-white/5 p-1 rounded-xl">
-              {(['Grid', 'Mesh', 'List'] as const).map((view) => (
-                <button
-                  key={view}
-                  onClick={() => setSkillsView(view)}
-                  className={`px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1 ${
-                    skillsView === view
-                      ? 'bg-cyan-400 text-black font-extrabold'
-                      : 'text-gray-400 hover:text-gray-200'
-                  }`}
-                >
-                  {view === 'Grid' && <span>Grid</span>}
-                  {view === 'Mesh' && <span>Mesh</span>}
-                  {view === 'List' && <span>List</span>}
-                </button>
-              ))}
-            </div>
+          {/* Categories filters */}
+          <div className="flex flex-wrap justify-center gap-1.5 bg-[#090815] p-2 rounded-2xl border border-white/5 mt-4">
+            {['All', 'Frontend', 'Backend', 'Database', 'Cloud & DevOps', 'AI / ML', 'Architecture'].map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveTab(cat)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  activeTab === cat 
+                    ? 'bg-cyan-400 text-black font-extrabold shadow-[0_4px_12px_rgba(0,247,255,0.15)]' 
+                    : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Dynamic Skills View Switcher */}
+        {/* Skills Grid */}
         <div className="relative z-10 max-w-6xl mx-auto">
-          <AnimatePresence mode="wait">
-            
-            {/* GRID VIEW (Inspired by the Clean Rounded Cards Image) */}
-            {skillsView === 'Grid' && (
-              <motion.div
-                key="grid"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-5"
-              >
-                {filteredSkills.map((skill, index) => {
-                  const IconComponent = TechIcons[skill.icon];
-                  return (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: index * 0.03 }}
-                      whileHover={{ y: -6, scale: 1.03 }}
-                      className="bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.05] hover:border-cyan-400/30 p-5 rounded-2xl flex flex-col justify-between items-center text-center relative group transition-all"
-                    >
-                      {/* 3D-like Icon Center */}
-                      <div className="h-16 w-16 rounded-2xl bg-white/[0.01] border border-white/[0.03] shadow-inner flex items-center justify-center mb-4 text-cyan-400 group-hover:scale-110 transition-transform">
-                        <IconComponent />
-                      </div>
+          <motion.div
+            layout
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredSkills.map((skill, index) => {
+                const IconComponent = TechIcons[skill.icon];
+                return (
+                  <motion.div
+                    layout
+                    key={skill.name}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ delay: index * 0.015, duration: 0.25 }}
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    className="bg-[#121214] border border-white/[0.04] hover:bg-[#161619] hover:border-white/[0.1] py-8 px-4 rounded-2xl flex flex-col items-center justify-center text-center group transition-all duration-300 min-h-[140px]"
+                  >
+                    {/* Centered Icon */}
+                    <div className="h-12 w-12 flex items-center justify-center mb-3 text-cyan-400 group-hover:scale-110 transition-transform duration-300">
+                      <IconComponent />
+                    </div>
 
-                      {/* Info Text */}
-                      <div className="space-y-1">
-                        <h4 className="font-heading font-extrabold text-white text-sm sm:text-base group-hover:text-cyan-400 transition-colors">
-                          {skill.name}
-                        </h4>
-                        <p className="text-[10px] text-gray-500 font-mono tracking-wide leading-tight">
-                          {skill.desc}
-                        </p>
-                      </div>
-
-                      {/* Colored bar at bottom of card */}
-                      <div className="w-full h-1 bg-white/[0.05] rounded-full overflow-hidden mt-5">
-                        <motion.div 
-                          className="h-full rounded-full"
-                          style={{ backgroundColor: skill.color }}
-                          initial={{ width: 0 }}
-                          animate={{ width: `${skill.level}%` }}
-                          transition={{ duration: 1, delay: index * 0.02 }}
-                        />
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
-            )}
-
-            {/* MESH VIEW (Inspired by the Dark Holographic Grid Pyramid Image) */}
-            {skillsView === 'Mesh' && (
-              <motion.div
-                key="mesh"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col items-center justify-center min-h-[400px] py-12"
-              >
-                <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-4 max-w-4xl w-full justify-center">
-                  {filteredSkills.map((skill, index) => {
-                    const IconComponent = TechIcons[skill.icon];
-                    return (
-                      <motion.div
-                        key={skill.name}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.02 }}
-                        whileHover={{ 
-                          scale: 1.12, 
-                          boxShadow: `0 0 20px ${skill.color}50`, 
-                          borderColor: skill.color
-                        }}
-                        style={{ borderColor: 'rgba(255, 255, 255, 0.05)' }}
-                        className="h-20 flex flex-col items-center justify-center rounded-xl bg-[#090815]/85 border backdrop-blur-md cursor-default p-2 transition-all group"
-                      >
-                        <div className="text-gray-400 group-hover:text-white transition-colors">
-                          <IconComponent />
-                        </div>
-                        <span className="text-[9px] font-mono text-gray-500 group-hover:text-gray-200 mt-1.5 transition-colors block text-center truncate w-full">
-                          {skill.name}
-                        </span>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-
-            {/* LIST VIEW (Detailed table mapping competencies) */}
-            {skillsView === 'List' && (
-              <motion.div
-                key="list"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-x-auto glass rounded-2xl border-white/5"
-              >
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-white/5 bg-white/[0.01] text-[10px] sm:text-xs font-mono uppercase tracking-widest text-gray-500">
-                      <th className="p-4 sm:p-5">Skill Name</th>
-                      <th className="p-4 sm:p-5">Category</th>
-                      <th className="p-4 sm:p-5">Application</th>
-                      <th className="p-4 sm:p-5 text-right">Familiarity Level</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredSkills.map((skill) => (
-                      <tr key={skill.name} className="border-b border-white/[0.03] hover:bg-white/[0.01] text-xs sm:text-sm transition-colors font-mono">
-                        <td className="p-4 sm:p-5 font-bold text-white flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: skill.color }} />
-                          {skill.name}
-                        </td>
-                        <td className="p-4 sm:p-5 text-gray-400">{skill.category}</td>
-                        <td className="p-4 sm:p-5 text-gray-550 text-xs">{skill.desc}</td>
-                        <td className="p-4 sm:p-5 text-right">
-                          <div className="flex items-center justify-end gap-3">
-                            <span className="font-bold text-cyan-400">{skill.level}%</span>
-                            <div className="w-24 h-1.5 bg-white/5 rounded-full overflow-hidden inline-block border border-white/[0.02]">
-                              <div className="h-full rounded-full" style={{ width: `${skill.level}%`, backgroundColor: skill.color }} />
-                            </div>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </motion.div>
-            )}
-
-          </AnimatePresence>
+                    {/* Skill Name */}
+                    <h4 className="font-semibold text-gray-300 text-sm tracking-wide group-hover:text-white transition-colors duration-300">
+                      {skill.name}
+                    </h4>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
         </div>
 
       </section>
