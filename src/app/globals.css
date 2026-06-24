@@ -168,44 +168,35 @@ body {
   animation: pulse-slow 8s ease-in-out infinite;
 }
 
-/* Global Light Theme Text Readability overrides */
-:root:not(.dark) .text-white {
-  color: #0f172a !important;
+/* Premium Tech Stack Card Styling */
+.skill-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-:root:not(.dark) .text-gray-100 {
-  color: #0f172a !important;
+.skill-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--skill-color, #00F7FF), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-:root:not(.dark) .text-gray-200 {
-  color: #1e293b !important;
+.skill-card:hover::after {
+  opacity: 1;
 }
 
-:root:not(.dark) .text-gray-300 {
-  color: #334155 !important;
+.skill-card svg {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
 }
 
-:root:not(.dark) .text-gray-350 {
-  color: #475569 !important;
-}
-
-:root:not(.dark) .text-gray-400 {
-  color: #475569 !important;
-}
-
-:root:not(.dark) .text-gray-450 {
-  color: #64748b !important;
-}
-
-:root:not(.dark) .text-gray-500 {
-  color: #64748b !important;
-}
-
-:root:not(.dark) .text-gray-550 {
-  color: #64748b !important;
-}
-
-:root:not(.dark) .text-gray-650 {
-  color: #475569 !important;
-}
 
