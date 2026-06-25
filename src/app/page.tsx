@@ -44,11 +44,10 @@ export default function Home() {
         <Projects />
         <Contact />
       </main>
-      
+
       {/* Footer */}
       <footer className="border-t border-black/5 dark:border-white/5 py-8 text-center text-[10px] text-slate-500 dark:text-gray-500 bg-slate-100 dark:bg-[#04030a]">
         <p>&copy; {new Date().getFullYear()} Aditi Goel. All rights reserved.</p>
-        <p className="mt-2 text-cyan-600 dark:text-cyan-500/50 font-mono">Designed with Next.js, Tailwind &amp; Framer Motion</p>
       </footer>
     </div>
   );

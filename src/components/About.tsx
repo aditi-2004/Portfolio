@@ -7,8 +7,8 @@ export default function About() {
   const highlights = [
     {
       icon: <Database className="text-cyan-500" size={24} />,
-      title: "Backend Specialist",
-      desc: "Robust microservices built with Java, Spring Boot, and robust data schemas."
+      title: "Full-Stack Specialist",
+      desc: "Interactive frontends in React & Next.js integrated with robust Spring Boot & Node.js backends."
     },
     {
       icon: <Zap className="text-amber-500" size={24} />,
@@ -36,7 +36,7 @@ export default function About() {
             Engineering High Availability Systems
           </h2>
           <p className="text-sm text-slate-650 dark:text-gray-400 leading-relaxed">
-            I am a software engineer focused on building resilient backend services and distributed systems. From database optimization to cloud deployments, I aim to write clean, type-safe, and self-documenting code.
+            I am a software engineer focused on building resilient full-stack applications and distributed systems. From frontend user experiences to database optimization and cloud deployments, I aim to write clean, type-safe, and self-documenting code.
           </p>
         </div>
         <div className="md:col-span-2 grid sm:grid-cols-2 gap-6">

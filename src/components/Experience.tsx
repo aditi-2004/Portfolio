@@ -8,6 +8,7 @@ const EXPERIENCE = [
     role: "Software Engineer Intern",
     company: "Digimantra Labs",
     period: "Dec 2025 – June 2026",
+    status: "Completed",
     location: "Punjab, India",
     bullets: [
       "Engineered and maintained RESTful microservices in Java and Spring Boot across 2 enterprise products, supporting core business workflows through modular service boundaries.",
@@ -49,7 +50,14 @@ export default function Experience() {
                 </span>
                 <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-2">
                   <div>
-                    <h4 className="text-base font-bold text-slate-800 dark:text-white">{exp.role}</h4>
+                    <h4 className="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                      {exp.role}
+                      {exp.status && (
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-gray-400 border border-black/5 dark:border-white/5">
+                          {exp.status}
+                        </span>
+                      )}
+                    </h4>
                     <p className="text-cyan-600 dark:text-cyan-400 text-xs font-semibold">{exp.company}</p>
                   </div>
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-cyan-600/10 dark:bg-cyan-400/10 text-cyan-600 dark:text-cyan-400 border border-cyan-600/20 dark:border-cyan-400/20">

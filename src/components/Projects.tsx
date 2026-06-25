@@ -6,7 +6,7 @@ import { ExternalLink } from 'lucide-react';
 const PROJECTS = [
   {
     title: "Banking Microservices Platform",
-    category: "Enterprise",
+    category: "Fullstack",
     description: "Designed a banking platform comprising 3 independently deployable services (Customer, Account, Transaction) with isolated data ownership and automated delivery pipelines.",
     tags: ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "React.js", "JWT", "Docker", "Kubernetes", "GCP"],
     bullets: [
@@ -14,10 +14,10 @@ const PROJECTS = [
       "Leveraged Apache Kafka for asynchronous messaging, implementing idempotent processing and optimistic concurrency controls for transaction integrity.",
       "Secured APIs using JWT-based authentication and built an administrative dashboard for account and transaction management."
     ],
-    github: "",
-    link: "",
-    isPublic: false,
-    type: "enterprise"
+    github: "https://github.com/aditi-2004/BankingMicroservices",
+    link: "https://github.com/aditi-2004/BankingMicroservices",
+    isPublic: true,
+    type: "personal"
   },
   {
     title: "Gulf Coast Monorepo",
@@ -35,17 +35,32 @@ const PROJECTS = [
     type: "enterprise"
   },
   {
-    title: "CollabForge Workspace",
-    category: "Fullstack",
-    description: "A full-stack collaborative project management platform featuring real-time messaging, task allocation charts, interactive meetings, notifications, and group workspace dashboards.",
-    tags: ["React.js", "Firebase", "Node.js", "MongoDB", "Socket.io", "Express"],
+    title: "Resume Parser Utility",
+    category: "Utility",
+    description: "A metadata extraction parser analyzing CVs and resumes to compile contact information, core skills, and experience items automatically.",
+    tags: ["JavaScript", "Node.js", "Text Processing", "Regex", "Utility"],
     bullets: [
-      "Integrated Firebase Authentication and Firestore for reactive user mapping and real-time state sync.",
-      "Engineered real-time channels using Socket.io to synchronize comments, document edits, and statuses.",
-      "Designed kanban workboards, calendar task allocations, and live visual activity feeds."
+      "Engineered text-matching regex patterns to identify phone numbers, emails, and LinkedIn links.",
+      "Parsed unstructured document exports into neat JSON structures.",
+      "Created CLI utility to process bulk resume inputs rapidly."
     ],
-    github: "https://github.com/aditi-2004/CollabForge",
-    link: "https://github.com/aditi-2004/CollabForge",
+    github: "https://github.com/aditi-2004/ResumeParser",
+    link: "https://github.com/aditi-2004/ResumeParser",
+    isPublic: true,
+    type: "personal"
+  },
+  {
+    title: "Visuals Medicine (PWA)",
+    category: "Frontend",
+    description: "A React-based Progressive Web App (PWA) displaying medicine visuals, details, and schedules with full offline-first functionality.",
+    tags: ["React.js", "JavaScript", "PWA", "Service Worker", "Cache API"],
+    bullets: [
+      "Developed an offline-first catalog of categorized medicine visuals using Service Workers.",
+      "Implemented a responsive, responsive grid system utilizing CSS variables and Tailwind.",
+      "Optimized assets and state storage for low-bandwidth networks."
+    ],
+    github: "https://github.com/aditi-2004/Visuals_Medicine",
+    link: "https://github.com/aditi-2004/Visuals_Medicine",
     isPublic: true,
     type: "personal"
   },
@@ -78,6 +93,21 @@ const PROJECTS = [
     link: "https://github.com/aditi-2004/AI_InterviewPreparationApp",
     isPublic: true,
     type: "personal"
+  },
+  {
+    title: "Digiledger",
+    category: "Fullstack",
+    description: "A digital ledger system built to log transactions, compute balance sheets, and track accounting workflows dynamically.",
+    tags: ["Node.js", "Express", "JavaScript", "HTML5", "CSS3"],
+    bullets: [
+      "Created transactional logging endpoints and simple accounting schemas.",
+      "Built clean, minimalist visualization tables for ledger tracking.",
+      "Integrated secure state validation for inputs and balance changes."
+    ],
+    github: "https://github.com/aditi-2004/Digiledger",
+    link: "https://github.com/aditi-2004/Digiledger",
+    isPublic: true,
+    type: "personal"
   }
 ];
 
@@ -97,11 +127,10 @@ export default function Projects() {
           <button
             key={filter}
             onClick={() => setProjectFilter(filter)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-              projectFilter === filter
+            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${projectFilter === filter
                 ? "bg-cyan-400 text-black border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]"
                 : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-gray-400 border-black/5 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-white/10"
-            }`}
+              }`}
           >
             {filter === 'All' ? 'All Projects' : filter === 'Enterprise' ? 'Company Projects' : 'GitHub Projects'}
           </button>
