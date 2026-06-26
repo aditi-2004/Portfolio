@@ -26,7 +26,7 @@ const EDUCATION = [
     school: "Chitkara University",
     period: "2022 – 2026",
     location: "Punjab, India",
-    details: "Specialized in Full-Stack Engineering and Distributed Systems. Maintained a CGPA of 9.2/10. Active member of the Competitive Programming Club and Open-Source Developers Group. Won 2nd place in the University Hackathon for building an automated REST API testing dashboard. Coursework: Advanced Data Structures, Database Systems, and Cloud Architectures."
+    details: "A Computer Science and Engineering student with a strong interest in Full-Stack Development, Artificial Intelligence, and Machine Learning. I enjoy building scalable web applications, exploring emerging technologies, and solving real-world problems through technology. I am passionate about continuous learning, innovation, and collaborating on impactful projects that enhance my technical and problem-solving skills."
   }
 ];
 
@@ -34,7 +34,7 @@ export default function Experience() {
   return (
     <section id="experience" className="py-24 px-6 max-w-7xl mx-auto border-t border-black/5 dark:border-white/5 relative">
       <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        
+
         {/* Work History */}
         <div className="space-y-8">
           <h3 className="text-xl font-bold font-heading text-slate-800 dark:text-white flex items-center gap-2 mb-6">
