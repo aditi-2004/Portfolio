@@ -128,8 +128,8 @@ export default function Projects() {
             key={filter}
             onClick={() => setProjectFilter(filter)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${projectFilter === filter
-                ? "bg-cyan-400 text-black border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]"
-                : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-gray-400 border-black/5 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-white/10"
+                ? "bg-brand-accent text-black border-brand-accent shadow-lg shadow-brand-accent/20"
+                : "bg-slate-50 dark:bg-white/5 text-slate-650 dark:text-gray-400 border-black/5 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-white/10"
               }`}
           >
             {filter === 'All' ? 'All Projects' : filter === 'Enterprise' ? 'Company Projects' : 'GitHub Projects'}
@@ -146,7 +146,7 @@ export default function Projects() {
         }).map((project) => (
           <div key={project.title} className="glass p-6 rounded-2xl flex flex-col justify-between hover:border-cyan-500/20 transition-all duration-300">
             <div className="space-y-4">
-              <span className="text-[9px] uppercase font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-600/10 dark:bg-cyan-400/10 px-2 py-0.5 rounded border border-cyan-600/25 dark:border-cyan-400/25">
+              <span className="text-[9px] uppercase font-bold text-brand-accent bg-brand-accent-bg px-2 py-0.5 rounded border border-brand-accent-border">
                 {project.category}
               </span>
               <h3 className="text-lg font-bold text-slate-800 dark:text-white mt-2">{project.title}</h3>

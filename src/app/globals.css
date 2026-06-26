@@ -4,14 +4,22 @@
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-color: #f8fafc;
-  --text-color: #0f172a;
-  --text-muted: #475569;
-  --card-bg: rgba(255, 255, 255, 0.4);
-  --card-border: rgba(15, 23, 42, 0.05);
-  --nav-bg: rgba(248, 250, 252, 0.8);
-  --shadow-color: rgba(15, 23, 42, 0.05);
-  --theme-glow: rgba(139, 92, 246, 0.08);
+  --bg-color: #f0fdfa; /* Teal 50 background tint */
+  --text-color: #042f2e; /* Teal 950 contrast text */
+  --text-muted: #115e59; /* Teal 800 muted text */
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-border: rgba(13, 148, 136, 0.08);
+  --nav-bg: rgba(240, 253, 250, 0.85);
+  --shadow-color: rgba(13, 148, 136, 0.04);
+  --theme-glow: rgba(5, 150, 105, 0.05); /* Emerald 600/10 glow */
+
+  /* Theme-driven CSS variables for accents */
+  --accent-solid: #0d9488; /* Teal 600 */
+  --accent-solid-hover: #0f766e; /* Teal 700 */
+  --accent-bg-tint: rgba(13, 148, 136, 0.08);
+  --accent-border-tint: rgba(13, 148, 136, 0.15);
+  --accent-gradient-from: #0d9488; /* Teal 600 */
+  --accent-gradient-to: #059669; /* Emerald 600 */
 }
 
 .dark {
@@ -23,6 +31,14 @@
   --nav-bg: rgba(3, 2, 8, 0.8);
   --shadow-color: rgba(0, 0, 0, 0.5);
   --theme-glow: rgba(0, 247, 255, 0.08);
+
+  /* Theme-driven CSS variables for accents */
+  --accent-solid: #22d3ee; /* Cyan 400 */
+  --accent-solid-hover: #06b6d4; /* Cyan 500 */
+  --accent-bg-tint: rgba(34, 211, 238, 0.10);
+  --accent-border-tint: rgba(34, 211, 238, 0.25);
+  --accent-gradient-from: #22d3ee; /* Cyan 400 */
+  --accent-gradient-to: #a78bfa; /* Violet 400 */
 }
 
 @theme {
@@ -33,10 +49,17 @@
   --color-brand-purple: #0f0c24;
   --color-brand-cyan: #00F7FF;
   --color-brand-violet: #8B5CF6;
+
+  --color-brand-accent: var(--accent-solid);
+  --color-brand-accent-hover: var(--accent-solid-hover);
+  --color-brand-accent-bg: var(--accent-bg-tint);
+  --color-brand-accent-border: var(--accent-border-tint);
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -44,7 +67,11 @@ body {
   color: var(--text-color);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  max-width: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, var(--theme-glow) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, var(--theme-glow) 0%, transparent 55%);
+  transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease;
 }
 
 /* Custom background mesh grid */
@@ -58,8 +85,8 @@ body {
 
 :root:not(.dark) .bg-grid-pattern {
   background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(13, 148, 136, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.04) 1px, transparent 1px);
 }
 
 .mesh-gradient {
@@ -69,10 +96,23 @@ body {
   right: 0;
   height: 600px;
   background: 
-    radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 90% 10%, rgba(0, 247, 255, 0.05) 0%, transparent 40%);
+    radial-gradient(circle at 10% 20%, var(--theme-glow) 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, var(--theme-glow) 0%, transparent 40%);
   z-index: 0;
   pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+/* Custom Accent Gradient Utilities */
+.bg-accent-gradient {
+  background: linear-gradient(to right, var(--accent-gradient-from), var(--accent-gradient-to));
+}
+
+.text-accent-gradient {
+  background: linear-gradient(to right, var(--accent-gradient-from), var(--accent-gradient-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* Glassmorphism utility classes */

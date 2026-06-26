@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2 } from 'lucide-react';
-import { TechIcons } from './TechIcons';
+import { TechIcon } from './TechIcons';
 
 // Skills categories mapping directly to the categorized design system
 const TECH_CATEGORIES = [
@@ -115,14 +114,13 @@ export default function Skills() {
         viewport={{ once: true, margin: "-100px" }}
         className="grid grid-cols-1 lg:grid-cols-2 gap-8"
       >
-        {TECH_CATEGORIES.map((category, index) => {
-          const isLeft = index % 2 === 0;
+        {TECH_CATEGORIES.map((category) => {
           return (
             <motion.div
               key={category.title}
               variants={{
-                hidden: { x: isLeft ? -70 : 70, opacity: 0 },
-                show: { x: 0, opacity: 1, transition: { type: "spring", stiffness: 70, damping: 14 } }
+                hidden: { y: 30, opacity: 0 },
+                show: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 70, damping: 14 } }
               }}
               className="glass p-6 rounded-2xl border border-black/5 dark:border-white/5 space-y-6 hover:border-cyan-500/20 hover:shadow-[0_8px_30px_rgba(0,247,255,0.02)] transition-all duration-300 relative overflow-hidden group/cat"
             >
@@ -136,7 +134,6 @@ export default function Skills() {
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 relative z-10">
                 {category.skills.map((skill) => {
-                  const Icon = TechIcons[skill.icon] || (() => <Code2 size={16} />);
                   return (
                     <motion.div
                       key={skill.name}
@@ -149,7 +146,7 @@ export default function Skills() {
                       } as React.CSSProperties}
                     >
                       <div className="mb-2.5 transition-transform group-hover:scale-110" style={{ color: skill.color }}>
-                        <Icon />
+                        <TechIcon name={skill.icon} />
                       </div>
                       <span className="text-xs text-slate-700 dark:text-gray-300 font-semibold group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                         {skill.name}

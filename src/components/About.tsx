@@ -16,7 +16,7 @@ export default function About() {
       desc: "Event-driven architecture leveraging Apache Kafka for real-time messaging."
     },
     {
-      icon: <Shield className="text-emerald-505" size={24} />,
+      icon: <Shield className="text-emerald-500" size={24} />,
       title: "Cloud & Devops",
       desc: "Containerized deployment pipelines using Docker, Kubernetes, and GCP."
     },
@@ -28,14 +28,14 @@ export default function About() {
   ];
 
   return (
-    <section className="py-16 px-6 max-w-7xl mx-auto border-t border-black/5 dark:border-white/5 relative">
+    <section id="about" className="py-16 px-6 max-w-7xl mx-auto border-t border-black/5 dark:border-white/5 relative">
       <div className="grid md:grid-cols-3 gap-8 items-start">
         <div className="space-y-4">
-          <h3 className="text-xs uppercase font-bold text-cyan-600 dark:text-cyan-400 tracking-wider">About Me</h3>
+          <h3 className="text-xs uppercase font-bold text-brand-accent tracking-wider">About Me</h3>
           <h2 className="text-3xl font-heading font-extrabold text-slate-900 dark:text-white">
             Engineering High Availability Systems
           </h2>
-          <p className="text-sm text-slate-650 dark:text-gray-400 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-gray-300 leading-relaxed">
             I am a software engineer focused on building resilient full-stack applications and distributed systems. From frontend user experiences to database optimization and cloud deployments, I aim to write clean, type-safe, and self-documenting code.
           </p>
         </div>
